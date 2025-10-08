@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Projeto de Aprendizagem</title>
+    <!-- Carrega Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter e o fundo roxo escuro para o corpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1F003D; /* Roxo Escuro Profundo */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Animação de pulsação para o título */
+        @keyframes pulse-glow {
+            0%, 100% {
+                text-shadow: 0 0 5px #ff00ee, 0 0 10px #ff00ee, 0 0 15px rgba(255, 0, 238, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 10px #ff00ee, 0 0 20px #ff00ee, 0 0 30px #ff00ee, 0 0 40px rgba(255, 0, 238, 0.8);
+            }
+        }
+
+        .animated-title {
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        /* Estilo para os botões e efeito hover */
+        .calc-button {
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+            position: relative;
+            transform: scale(1);
+            box-shadow: 0 4px 0 0 #4c1d95; /* Sombra roxa escura */
+        }
+
+        .calc-button:hover {
+            transform: scale(1.05); /* Pequeno aumento de tamanho */
+            box-shadow: 0 6px 0 0 #4c1d95, 0 0 15px rgba(255, 0, 238, 0.7); /* Efeito glow no hover */
+        }
+
+        .calc-button:active {
+            transform: scale(0.95); /* Efeito de clique */
+            box-shadow: 0 2px 0 0 #4c1d95;
+        }
+
+        /* Estilização específica para a tela da calculadora */
+        #display {
+            min-height: 80px;
+            overflow: hidden;
+        }
+
+    </style>
+</head>
+<body class="selection:bg-pink-300 selection:text-pink-900">
+
+    <!-- Título Animado -->
+    <h1 class="animated-title text-4xl sm:text-5xl font-extrabold mb-10 text-white text-center">
+        Avaliação 01 - Projeto de Aprendizagem
+    </h1>
+
+    <!-- Container Principal da Calculadora -->
+    <div class="w-full max-w-sm bg-purple-900/90 p-6 rounded-3xl shadow-[0_0_50px_rgba(255,0,238,0.5)] border-4 border-pink-500/50">
+
+        <!-- Display da Calculadora -->
+        <div id="display" class="bg-gray-900 text-white text-4xl font-light p-4 mb-5 rounded-xl text-right flex items-center justify-end">
+            0
+        </div>
+
+        <!-- Grid de Botões -->
+        <div class="grid grid-cols-4 gap-4">
+
+            <!-- Linha 1 -->
+            <button class="col-span-2 bg-pink-600 hover:bg-pink-700 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="clearDisplay()">AC</button>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendOperator('/')">/</button>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendOperator('*')">x</button>
+
+            <!-- Linha 2 -->
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(7)">7</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(8)">8</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(9)">9</button>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendOperator('-')">-</button>
+
+            <!-- Linha 3 -->
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(4)">4</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(5)">5</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(6)">6</button>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendOperator('+')">+</button>
+
+            <!-- Linha 4 -->
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(1)">1</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(2)">2</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(3)">3</button>
+
+            <!-- Botão de Igual -->
+            <button class="row-span-2 bg-pink-700 hover:bg-pink-800 text-white text-3xl font-bold py-4 rounded-xl calc-button flex items-center justify-center" onclick="calculate()">=</button>
+
+            <!-- Linha 5 -->
+            <button class="col-span-2 bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendNumber(0)">0</button>
+            <button class="bg-purple-700 hover:bg-purple-800 text-white text-2xl font-bold py-4 rounded-xl calc-button" onclick="appendDecimal()">.</button>
+
+        </div>
+    </div>
+
+    <!-- Script JavaScript para a Lógica da Calculadora -->
+    <script>
+        // Variável global para armazenar a expressão atual
+        let currentExpression = '0';
+        const displayElement = document.getElementById('display');
+
+        // Função para atualizar o display
+        function updateDisplay() {
+            displayElement.innerText = currentExpression;
+        }
+
+        // Inicia o display
+        updateDisplay();
+
+        // Limpa (AC - All Clear)
+        function clearDisplay() {
+            currentExpression = '0';
+            updateDisplay();
+        }
+
+        // Adiciona um número
+        function appendNumber(number) {
+            if (currentExpression === '0') {
+                currentExpression = String(number);
+            } else {
+                currentExpression += number;
+            }
+            updateDisplay();
+        }
+
+        // Adiciona um operador
+        function appendOperator(operator) {
+            const lastChar = currentExpression.slice(-1);
+
+            // Verifica se o último caractere já é um operador para não duplicar
+            if (['+', '-', '*', '/'].includes(lastChar)) {
+                // Substitui o operador anterior pelo novo
+                currentExpression = currentExpression.slice(0, -1) + operator;
+            } else {
+                currentExpression += operator;
+            }
+            updateDisplay();
+        }
+
+        // Adiciona o ponto decimal
+        function appendDecimal() {
+            // Se a expressão estiver vazia, começa com '0.'
+            if (currentExpression === '') {
+                currentExpression = '0.';
+            } else {
+                // Previne a adição de múltiplos pontos em um único número.
+                // Verifica se há um operador no final (precisa começar um novo número decimal)
+                const parts = currentExpression.split(/[\+\-\*\/]/);
+                const lastPart = parts[parts.length - 1];
+
+                if (!lastPart.includes('.')) {
+                    currentExpression += '.';
+                }
+            }
+            updateDisplay();
+        }
+
+        // Calcula o resultado
+        function calculate() {
+            try {
+                // Remove operadores no final para evitar erro de sintaxe
+                currentExpression = currentExpression.replace(/[\+\-\*\/]$/, '');
+
+                // Usa a função eval() com cautela (aqui, apenas para operações matemáticas básicas)
+                let result = eval(currentExpression);
+
+                // Arredonda para evitar problemas de ponto flutuante (ex: 0.1 + 0.2)
+                if (result % 1 !== 0) {
+                    result = parseFloat(result.toFixed(6));
+                }
+
+                currentExpression = String(result);
+            } catch (e) {
+                // Exibe uma mensagem de erro no display (sem usar alert())
+                currentExpression = 'Erro';
+                console.error("Erro de cálculo:", e);
+            }
+            updateDisplay();
+        }
+
+        // Adiciona suporte ao teclado
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+
+            if (/[0-9]/.test(key)) {
+                appendNumber(key);
+            } else if (['+', '-', '*', '/'].includes(key)) {
+                appendOperator(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault(); // Evita ações padrão do Enter
+                calculate();
+            } else if (key === 'Backspace') {
+                // Implementa o botão "Back" (limpa o último caractere)
+                currentExpression = currentExpression.slice(0, -1);
+                if (currentExpression === '') {
+                    currentExpression = '0';
+                }
+                updateDisplay();
+            } else if (key === '.') {
+                appendDecimal();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
